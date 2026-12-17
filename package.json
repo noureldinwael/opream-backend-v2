@@ -1,0 +1,36 @@
+{
+  "name": "smart-multitenant-backend",
+  "version": "1.0.0",
+  "description": "Multi-tenant internship & training management API (Nahda CS).",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "node --test test/unit.test.js test/http.test.js test/week6.test.js test/integration.test.js",
+    "openapi": "node scripts/openapi.js",
+    "test:integration": "node --test test/integration.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.5",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^6.9.16",
+    "pdfkit": "^0.20.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

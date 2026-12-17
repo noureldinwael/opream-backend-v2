@@ -1,0 +1,5902 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Training Management API",
+    "version": "1.0.0",
+    "description": "Generated from the route table. Schemas are not included yet."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/login",
+        "operationId": "post__api_auth_login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/refresh",
+        "operationId": "post__api_auth_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/logout",
+        "operationId": "post__api_auth_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/forgot-password",
+        "operationId": "post__api_auth_forgot_password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/reset-password",
+        "operationId": "post__api_auth_reset_password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/auth/activate": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "POST /api/auth/activate",
+        "operationId": "post__api_auth_activate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "GET /api/auth/me",
+        "operationId": "get__api_auth_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/certificates/verify/{number}": {
+      "get": {
+        "tags": [
+          "certificates"
+        ],
+        "summary": "GET /api/certificates/verify/{number}",
+        "operationId": "get__api_certificates_verify_number_",
+        "parameters": [
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        }
+      }
+    },
+    "/api/seasons": {
+      "get": {
+        "tags": [
+          "seasons"
+        ],
+        "summary": "GET /api/seasons",
+        "operationId": "get__api_seasons",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "seasons"
+        ],
+        "summary": "POST /api/seasons",
+        "operationId": "post__api_seasons",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/seasons/{id}": {
+      "get": {
+        "tags": [
+          "seasons"
+        ],
+        "summary": "GET /api/seasons/{id}",
+        "operationId": "get__api_seasons_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "seasons"
+        ],
+        "summary": "PATCH /api/seasons/{id}",
+        "operationId": "patch__api_seasons_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/seasons/{id}/publish": {
+      "post": {
+        "tags": [
+          "seasons"
+        ],
+        "summary": "POST /api/seasons/{id}/publish",
+        "operationId": "post__api_seasons_id_publish",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/seasons/{id}/close": {
+      "post": {
+        "tags": [
+          "seasons"
+        ],
+        "summary": "POST /api/seasons/{id}/close",
+        "operationId": "post__api_seasons_id_close",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/seasons/{id}/archive": {
+      "post": {
+        "tags": [
+          "seasons"
+        ],
+        "summary": "POST /api/seasons/{id}/archive",
+        "operationId": "post__api_seasons_id_archive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/students": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/students",
+        "operationId": "get__api_students",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "students"
+        ],
+        "summary": "POST /api/students",
+        "operationId": "post__api_students",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/students/import": {
+      "post": {
+        "tags": [
+          "students"
+        ],
+        "summary": "POST /api/students/import",
+        "operationId": "post__api_students_import",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/students/{id}": {
+      "get": {
+        "tags": [
+          "students"
+        ],
+        "summary": "GET /api/students/{id}",
+        "operationId": "get__api_students_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "students"
+        ],
+        "summary": "PATCH /api/students/{id}",
+        "operationId": "patch__api_students_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/students/{id}/eligibility": {
+      "post": {
+        "tags": [
+          "students"
+        ],
+        "summary": "POST /api/students/{id}/eligibility",
+        "operationId": "post__api_students_id_eligibility",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/students/{id}/archive": {
+      "post": {
+        "tags": [
+          "students"
+        ],
+        "summary": "POST /api/students/{id}/archive",
+        "operationId": "post__api_students_id_archive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/companies": {
+      "get": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "GET /api/companies",
+        "operationId": "get__api_companies",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "POST /api/companies",
+        "operationId": "post__api_companies",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/companies/{id}": {
+      "get": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "GET /api/companies/{id}",
+        "operationId": "get__api_companies_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "PATCH /api/companies/{id}",
+        "operationId": "patch__api_companies_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/companies/{id}/submit": {
+      "post": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "POST /api/companies/{id}/submit",
+        "operationId": "post__api_companies_id_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/companies/{id}/approve": {
+      "post": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "POST /api/companies/{id}/approve",
+        "operationId": "post__api_companies_id_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/companies/{id}/reject": {
+      "post": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "POST /api/companies/{id}/reject",
+        "operationId": "post__api_companies_id_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/companies/{id}/contract": {
+      "post": {
+        "tags": [
+          "companies"
+        ],
+        "summary": "POST /api/companies/{id}/contract",
+        "operationId": "post__api_companies_id_contract",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/branches": {
+      "get": {
+        "tags": [
+          "branches"
+        ],
+        "summary": "GET /api/branches",
+        "operationId": "get__api_branches",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "branches"
+        ],
+        "summary": "POST /api/branches",
+        "operationId": "post__api_branches",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/branches/{id}": {
+      "patch": {
+        "tags": [
+          "branches"
+        ],
+        "summary": "PATCH /api/branches/{id}",
+        "operationId": "patch__api_branches_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mentors": {
+      "get": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "GET /api/mentors",
+        "operationId": "get__api_mentors",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "POST /api/mentors",
+        "operationId": "post__api_mentors",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mentors/{id}": {
+      "patch": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "PATCH /api/mentors/{id}",
+        "operationId": "patch__api_mentors_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/mentors/{id}/deactivate": {
+      "post": {
+        "tags": [
+          "mentors"
+        ],
+        "summary": "POST /api/mentors/{id}/deactivate",
+        "operationId": "post__api_mentors_id_deactivate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities": {
+      "get": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "GET /api/opportunities",
+        "operationId": "get__api_opportunities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities",
+        "operationId": "post__api_opportunities",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}": {
+      "get": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "GET /api/opportunities/{id}",
+        "operationId": "get__api_opportunities_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "PATCH /api/opportunities/{id}",
+        "operationId": "patch__api_opportunities_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/submit": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/submit",
+        "operationId": "post__api_opportunities_id_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/approve": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/approve",
+        "operationId": "post__api_opportunities_id_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/return": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/return",
+        "operationId": "post__api_opportunities_id_return",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/reject": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/reject",
+        "operationId": "post__api_opportunities_id_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/pause": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/pause",
+        "operationId": "post__api_opportunities_id_pause",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/resume": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/resume",
+        "operationId": "post__api_opportunities_id_resume",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/close": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/close",
+        "operationId": "post__api_opportunities_id_close",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/seats": {
+      "get": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "GET /api/opportunities/{id}/seats",
+        "operationId": "get__api_opportunities_id_seats",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/applicants": {
+      "get": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "GET /api/opportunities/{id}/applicants",
+        "operationId": "get__api_opportunities_id_applicants",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/apply": {
+      "post": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "POST /api/opportunities/{id}/apply",
+        "operationId": "post__api_opportunities_id_apply",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/opportunities/{id}/materials": {
+      "get": {
+        "tags": [
+          "opportunities"
+        ],
+        "summary": "GET /api/opportunities/{id}/materials",
+        "operationId": "get__api_opportunities_id_materials",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/materials": {
+      "post": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "POST /api/materials",
+        "operationId": "post__api_materials",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/materials/{id}/download-link": {
+      "get": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "GET /api/materials/{id}/download-link",
+        "operationId": "get__api_materials_id_download_link",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/materials/{id}/file": {
+      "get": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "GET /api/materials/{id}/file",
+        "operationId": "get__api_materials_id_file",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/materials/{id}/scan-result": {
+      "post": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "POST /api/materials/{id}/scan-result",
+        "operationId": "post__api_materials_id_scan_result",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/materials/{id}": {
+      "delete": {
+        "tags": [
+          "materials"
+        ],
+        "summary": "DELETE /api/materials/{id}",
+        "operationId": "delete__api_materials_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/applications/mine": {
+      "get": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "GET /api/applications/mine",
+        "operationId": "get__api_applications_mine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/applications/{id}/withdraw": {
+      "post": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "POST /api/applications/{id}/withdraw",
+        "operationId": "post__api_applications_id_withdraw",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/applications/{id}/decision": {
+      "post": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "POST /api/applications/{id}/decision",
+        "operationId": "post__api_applications_id_decision",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/applications/bulk-decision": {
+      "post": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "POST /api/applications/bulk-decision",
+        "operationId": "post__api_applications_bulk_decision",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/applications/{id}/note": {
+      "post": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "POST /api/applications/{id}/note",
+        "operationId": "post__api_applications_id_note",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/applications/{id}/rating": {
+      "post": {
+        "tags": [
+          "applications"
+        ],
+        "summary": "POST /api/applications/{id}/rating",
+        "operationId": "post__api_applications_id_rating",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/offers/mine": {
+      "get": {
+        "tags": [
+          "offers"
+        ],
+        "summary": "GET /api/offers/mine",
+        "operationId": "get__api_offers_mine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/offers/{id}/accept": {
+      "post": {
+        "tags": [
+          "offers"
+        ],
+        "summary": "POST /api/offers/{id}/accept",
+        "operationId": "post__api_offers_id_accept",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/offers/{id}/decline": {
+      "post": {
+        "tags": [
+          "offers"
+        ],
+        "summary": "POST /api/offers/{id}/decline",
+        "operationId": "post__api_offers_id_decline",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admissions/monitor": {
+      "get": {
+        "tags": [
+          "admissions"
+        ],
+        "summary": "GET /api/admissions/monitor",
+        "operationId": "get__api_admissions_monitor",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/interviews": {
+      "get": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "GET /api/interviews",
+        "operationId": "get__api_interviews",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "POST /api/interviews",
+        "operationId": "post__api_interviews",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/interviews/{id}/confirm": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "POST /api/interviews/{id}/confirm",
+        "operationId": "post__api_interviews_id_confirm",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/interviews/{id}/reschedule-request": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "POST /api/interviews/{id}/reschedule-request",
+        "operationId": "post__api_interviews_id_reschedule_request",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/interviews/{id}/reschedule": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "POST /api/interviews/{id}/reschedule",
+        "operationId": "post__api_interviews_id_reschedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/interviews/{id}/complete": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "POST /api/interviews/{id}/complete",
+        "operationId": "post__api_interviews_id_complete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/interviews/{id}/calendar.ics": {
+      "get": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "GET /api/interviews/{id}/calendar.ics",
+        "operationId": "get__api_interviews_id_calendar_ics",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams": {
+      "post": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "POST /api/exams",
+        "operationId": "post__api_exams",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams/{id}": {
+      "patch": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "PATCH /api/exams/{id}",
+        "operationId": "patch__api_exams_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "GET /api/exams/{id}",
+        "operationId": "get__api_exams_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams/{id}/publish": {
+      "post": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "POST /api/exams/{id}/publish",
+        "operationId": "post__api_exams_id_publish",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams/{id}/answers": {
+      "put": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "PUT /api/exams/{id}/answers",
+        "operationId": "put__api_exams_id_answers",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams/{id}/submit": {
+      "post": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "POST /api/exams/{id}/submit",
+        "operationId": "post__api_exams_id_submit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams/{id}/result": {
+      "get": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "GET /api/exams/{id}/result",
+        "operationId": "get__api_exams_id_result",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams/{id}/submissions": {
+      "get": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "GET /api/exams/{id}/submissions",
+        "operationId": "get__api_exams_id_submissions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exams/submissions/{id}/grade": {
+      "patch": {
+        "tags": [
+          "exams"
+        ],
+        "summary": "PATCH /api/exams/submissions/{id}/grade",
+        "operationId": "patch__api_exams_submissions_id_grade",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements": {
+      "get": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "GET /api/placements",
+        "operationId": "get__api_placements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements",
+        "operationId": "post__api_placements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}": {
+      "get": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "GET /api/placements/{id}",
+        "operationId": "get__api_placements_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/approve": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/approve",
+        "operationId": "post__api_placements_id_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/reject": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/reject",
+        "operationId": "post__api_placements_id_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/terminate": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/terminate",
+        "operationId": "post__api_placements_id_terminate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/cancel": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/cancel",
+        "operationId": "post__api_placements_id_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/transfer": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/transfer",
+        "operationId": "post__api_placements_id_transfer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/attendance": {
+      "get": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "GET /api/placements/{id}/attendance",
+        "operationId": "get__api_placements_id_attendance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/tasks": {
+      "get": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "GET /api/placements/{id}/tasks",
+        "operationId": "get__api_placements_id_tasks",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/tasks",
+        "operationId": "post__api_placements_id_tasks",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/reports": {
+      "get": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "GET /api/placements/{id}/reports",
+        "operationId": "get__api_placements_id_reports",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/evaluation/compute": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/evaluation/compute",
+        "operationId": "post__api_placements_id_evaluation_compute",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/violations": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/violations",
+        "operationId": "post__api_placements_id_violations",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/placements/{id}/certificate": {
+      "post": {
+        "tags": [
+          "placements"
+        ],
+        "summary": "POST /api/placements/{id}/certificate",
+        "operationId": "post__api_placements_id_certificate",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sessions": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "GET /api/sessions",
+        "operationId": "get__api_sessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "POST /api/sessions",
+        "operationId": "post__api_sessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sessions/recurring": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "POST /api/sessions/recurring",
+        "operationId": "post__api_sessions_recurring",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sessions/{id}": {
+      "patch": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "PATCH /api/sessions/{id}",
+        "operationId": "patch__api_sessions_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sessions/{id}/cancel": {
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "POST /api/sessions/{id}/cancel",
+        "operationId": "post__api_sessions_id_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sessions/{id}/qr": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "GET /api/sessions/{id}/qr",
+        "operationId": "get__api_sessions_id_qr",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sessions/{id}/attendance": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "GET /api/sessions/{id}/attendance",
+        "operationId": "get__api_sessions_id_attendance",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/attendance/check-in": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "POST /api/attendance/check-in",
+        "operationId": "post__api_attendance_check_in",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/attendance/check-out": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "POST /api/attendance/check-out",
+        "operationId": "post__api_attendance_check_out",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/attendance/manual": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "POST /api/attendance/manual",
+        "operationId": "post__api_attendance_manual",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/attendance/excuses": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "POST /api/attendance/excuses",
+        "operationId": "post__api_attendance_excuses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/attendance/{id}/excuse/decision": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "POST /api/attendance/{id}/excuse/decision",
+        "operationId": "post__api_attendance_id_excuse_decision",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/attendance/corrections": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "POST /api/attendance/corrections",
+        "operationId": "post__api_attendance_corrections",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/attendance/{id}/correction/decision": {
+      "post": {
+        "tags": [
+          "attendance"
+        ],
+        "summary": "POST /api/attendance/{id}/correction/decision",
+        "operationId": "post__api_attendance_id_correction_decision",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/tasks/{id}/submissions": {
+      "post": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "POST /api/tasks/{id}/submissions",
+        "operationId": "post__api_tasks_id_submissions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "tasks"
+        ],
+        "summary": "GET /api/tasks/{id}/submissions",
+        "operationId": "get__api_tasks_id_submissions",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/submissions/{id}/grade": {
+      "post": {
+        "tags": [
+          "submissions"
+        ],
+        "summary": "POST /api/submissions/{id}/grade",
+        "operationId": "post__api_submissions_id_grade",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/reports": {
+      "post": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "POST /api/reports",
+        "operationId": "post__api_reports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/reports/{id}/review": {
+      "post": {
+        "tags": [
+          "reports"
+        ],
+        "summary": "POST /api/reports/{id}/review",
+        "operationId": "post__api_reports_id_review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/evaluations/{id}/adjust": {
+      "post": {
+        "tags": [
+          "evaluations"
+        ],
+        "summary": "POST /api/evaluations/{id}/adjust",
+        "operationId": "post__api_evaluations_id_adjust",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/evaluations/{id}/approve": {
+      "post": {
+        "tags": [
+          "evaluations"
+        ],
+        "summary": "POST /api/evaluations/{id}/approve",
+        "operationId": "post__api_evaluations_id_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/final-projects": {
+      "post": {
+        "tags": [
+          "final-projects"
+        ],
+        "summary": "POST /api/final-projects",
+        "operationId": "post__api_final_projects",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/final-projects/{id}/teams": {
+      "post": {
+        "tags": [
+          "final-projects"
+        ],
+        "summary": "POST /api/final-projects/{id}/teams",
+        "operationId": "post__api_final_projects_id_teams",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/teams/{id}/lock": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "POST /api/teams/{id}/lock",
+        "operationId": "post__api_teams_id_lock",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/teams/{id}/submission": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "POST /api/teams/{id}/submission",
+        "operationId": "post__api_teams_id_submission",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/teams/{id}/grade": {
+      "post": {
+        "tags": [
+          "teams"
+        ],
+        "summary": "POST /api/teams/{id}/grade",
+        "operationId": "post__api_teams_id_grade",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/certificates/{id}/pdf": {
+      "get": {
+        "tags": [
+          "certificates"
+        ],
+        "summary": "GET /api/certificates/{id}/pdf",
+        "operationId": "get__api_certificates_id_pdf",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/certificates/{id}/revoke": {
+      "post": {
+        "tags": [
+          "certificates"
+        ],
+        "summary": "POST /api/certificates/{id}/revoke",
+        "operationId": "post__api_certificates_id_revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/threads": {
+      "post": {
+        "tags": [
+          "threads"
+        ],
+        "summary": "POST /api/threads",
+        "operationId": "post__api_threads",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "threads"
+        ],
+        "summary": "GET /api/threads",
+        "operationId": "get__api_threads",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/threads/{id}/messages": {
+      "post": {
+        "tags": [
+          "threads"
+        ],
+        "summary": "POST /api/threads/{id}/messages",
+        "operationId": "post__api_threads_id_messages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "threads"
+        ],
+        "summary": "GET /api/threads/{id}/messages",
+        "operationId": "get__api_threads_id_messages",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/messages/{id}/retract": {
+      "post": {
+        "tags": [
+          "messages"
+        ],
+        "summary": "POST /api/messages/{id}/retract",
+        "operationId": "post__api_messages_id_retract",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "GET /api/notifications",
+        "operationId": "get__api_notifications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/notifications/read": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "POST /api/notifications/read",
+        "operationId": "post__api_notifications_read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/notifications/preferences": {
+      "put": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "PUT /api/notifications/preferences",
+        "operationId": "put__api_notifications_preferences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/kpis": {
+      "get": {
+        "tags": [
+          "kpis"
+        ],
+        "summary": "GET /api/kpis",
+        "operationId": "get__api_kpis",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/threads/{id}/convert-to-ticket": {
+      "post": {
+        "tags": [
+          "threads"
+        ],
+        "summary": "POST /api/threads/{id}/convert-to-ticket",
+        "operationId": "post__api_threads_id_convert_to_ticket",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/threads/{id}/ticket-status": {
+      "post": {
+        "tags": [
+          "threads"
+        ],
+        "summary": "POST /api/threads/{id}/ticket-status",
+        "operationId": "post__api_threads_id_ticket_status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/realtime/stream": {
+      "get": {
+        "tags": [
+          "realtime"
+        ],
+        "summary": "GET /api/realtime/stream",
+        "operationId": "get__api_realtime_stream",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/announcements": {
+      "post": {
+        "tags": [
+          "announcements"
+        ],
+        "summary": "POST /api/announcements",
+        "operationId": "post__api_announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "announcements"
+        ],
+        "summary": "GET /api/announcements",
+        "operationId": "get__api_announcements",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/devices": {
+      "post": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "POST /api/devices",
+        "operationId": "post__api_devices",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/devices/{token}": {
+      "delete": {
+        "tags": [
+          "devices"
+        ],
+        "summary": "DELETE /api/devices/{token}",
+        "operationId": "delete__api_devices_token_",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exports": {
+      "post": {
+        "tags": [
+          "exports"
+        ],
+        "summary": "POST /api/exports",
+        "operationId": "post__api_exports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exports/{id}": {
+      "get": {
+        "tags": [
+          "exports"
+        ],
+        "summary": "GET /api/exports/{id}",
+        "operationId": "get__api_exports_id_",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/exports/{id}/download": {
+      "get": {
+        "tags": [
+          "exports"
+        ],
+        "summary": "GET /api/exports/{id}/download",
+        "operationId": "get__api_exports_id_download",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/audit": {
+      "get": {
+        "tags": [
+          "audit"
+        ],
+        "summary": "GET /api/audit",
+        "operationId": "get__api_audit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Role not allowed"
+          },
+          "404": {
+            "description": "Not found or outside your scope"
+          },
+          "409": {
+            "description": "Conflict or invalid state"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  }
+}
