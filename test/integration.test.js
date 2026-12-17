@@ -26,6 +26,38 @@ function get(server, path) {
   });
 }
 
+
+function post(server, path, body) {
+  return new Promise((resolve, reject) => {
+    const { port } = server.address();
+    const req = http.request(
+      {
+        host: '127.0.0.1',
+        port,
+        path,
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+      },
+      (res) => {
+        let data = '';
+        res.on('data', (c) => (data += c));
+        res.on('end', () => {
+          resolve({
+            status: res.statusCode,
+            body: data ? JSON.parse(data) : null,
+          });
+        });
+      }
+    );
+
+    req.on('error', reject);
+    req.write(JSON.stringify(body));
+    req.end();
+  });
+}
+
+
+
 test('welcome route greets the team and lists the entry points', async (t) => {
   const server = createApp().listen(0);
   t.after(() => server.close());
@@ -35,6 +67,238 @@ test('welcome route greets the team and lists the entry points', async (t) => {
   assert.match(body.message, /مرحباً/);
   assert.equal(body.endpoints.websocket, '/api/ws');
 });
+
+
+dbTest('password reset rejects invalid, expired and reused tokens', async (t) => {
+  await mongoose.connect(MONGO_TEST_URI);
+  t.after(() => mongoose.disconnect());
+
+  const User = require('../src/models/User');
+  const { createHash, randomUUID } = require('node:crypto');
+
+  const server = createApp().listen(0);
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const hashToken = (token) =>
+    createHash('sha256').update(token).digest('hex');
+
+  const account = `reset-${randomUUID()}@test.local`;
+
+  const user = await User.create({
+    firstName: 'Reset',
+    lastName: 'Test',
+    account,
+    role: 'student',
+    status: 'Active',
+  });
+
+  t.after(() => User.deleteOne({ _id: user._id }));
+
+  const validToken = randomUUID();
+  const expiredToken = randomUUID();
+
+  await User.updateOne(
+    { _id: user._id },
+    {
+      $set: {
+        passwordResetTokenHash: hashToken(validToken),
+        passwordResetExpires: new Date(Date.now() + 60_000),
+      },
+    }
+  );
+
+  // 1. Invalid token must be rejected.
+  const invalid = await post(server, '/api/auth/reset-password', {
+    token: randomUUID(),
+    password: 'NewPassword123',
+    confirmPassword: 'NewPassword123',
+  });
+
+  assert.equal(invalid.status, 400);
+  assert.equal(invalid.body.error.code, 'INVALID_RESET_TOKEN');
+
+  // 2. Expired token must be rejected.
+  await User.updateOne(
+    { _id: user._id },
+    {
+      $set: {
+        passwordResetTokenHash: hashToken(expiredToken),
+        passwordResetExpires: new Date(Date.now() - 60_000),
+      },
+    }
+  );
+
+  const expired = await post(server, '/api/auth/reset-password', {
+    token: expiredToken,
+    password: 'NewPassword123',
+    confirmPassword: 'NewPassword123',
+  });
+
+  assert.equal(expired.status, 400);
+  assert.equal(expired.body.error.code, 'INVALID_RESET_TOKEN');
+
+  // Restore a valid token.
+  await User.updateOne(
+    { _id: user._id },
+    {
+      $set: {
+        passwordResetTokenHash: hashToken(validToken),
+        passwordResetExpires: new Date(Date.now() + 60_000),
+        refreshTokenHash: 'old-refresh-hash',
+      },
+    }
+  );
+
+  // 3. Valid token must reset the password successfully.
+  const success = await post(server, '/api/auth/reset-password', {
+    token: validToken,
+    password: 'NewPassword123',
+    confirmPassword: 'NewPassword123',
+  });
+
+  assert.equal(success.status, 200);
+
+  const updatedUser = await User.findById(user._id).select(
+    '+password +passwordResetTokenHash +passwordResetExpires +refreshTokenHash'
+  );
+
+  assert.ok(updatedUser.password);
+  assert.equal(updatedUser.passwordResetTokenHash, null);
+  assert.equal(updatedUser.passwordResetExpires, null);
+  assert.equal(updatedUser.refreshTokenHash, null);
+
+  // 4. The same token must not work again.
+  const reused = await post(server, '/api/auth/reset-password', {
+    token: validToken,
+    password: 'AnotherPassword123',
+    confirmPassword: 'AnotherPassword123',
+  });
+
+  assert.equal(reused.status, 400);
+  assert.equal(reused.body.error.code, 'INVALID_RESET_TOKEN');
+});
+
+
+dbTest('account activation validates token, expiry and single use', async (t) => {
+  await mongoose.connect(MONGO_TEST_URI);
+  t.after(() => mongoose.disconnect());
+
+  const User = require('../src/models/User');
+  const bcrypt = require('bcryptjs');
+
+  const server = createApp().listen(0);
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+
+  const hashToken = (token) =>
+    crypto.createHash('sha256').update(token).digest('hex');
+
+  const createPendingUser = async (token, expires, suffix) =>
+    User.create({
+      firstName: 'Activation',
+      lastName: 'Test',
+      account: `activation-${suffix}-${crypto.randomUUID()}@test.local`,
+      role: 'student',
+      status: 'Pending',
+      activationTokenHash: hashToken(token),
+      activationExpires: expires,
+    });
+
+  const validToken = crypto.randomUUID();
+  const expiredToken = crypto.randomUUID();
+
+  const validUser = await createPendingUser(
+    validToken,
+    new Date(Date.now() + 60_000),
+    'valid'
+  );
+
+  const expiredUser = await createPendingUser(
+    expiredToken,
+    new Date(Date.now() - 60_000),
+    'expired'
+  );
+
+  t.after(() =>
+    User.deleteMany({
+      _id: { $in: [validUser._id, expiredUser._id] },
+    })
+  );
+
+  // 1. Invalid token must be rejected.
+  const invalid = await post(server, '/api/auth/activate', {
+    token: crypto.randomUUID(),
+    password: 'NewPassword123',
+    confirmPassword: 'NewPassword123',
+  });
+
+  assert.equal(invalid.status, 400);
+
+  // 2. Expired token must be rejected.
+  const expired = await post(server, '/api/auth/activate', {
+    token: expiredToken,
+    password: 'NewPassword123',
+    confirmPassword: 'NewPassword123',
+  });
+
+  assert.equal(expired.status, 400);
+
+  // 3. Valid token must activate the account.
+  const success = await post(server, '/api/auth/activate', {
+    token: validToken,
+    password: 'NewPassword123',
+    confirmPassword: 'NewPassword123',
+  });
+
+  assert.equal(success.status, 200);
+
+  const activatedUser = await User.findById(validUser._id).select(
+    '+password +activationTokenHash +activationExpires'
+  );
+
+  assert.equal(activatedUser.status, 'Active');
+  assert.ok(activatedUser.password);
+  assert.equal(
+    await bcrypt.compare('NewPassword123', activatedUser.password),
+    true
+  );
+  assert.equal(activatedUser.activationTokenHash, null);
+  assert.equal(activatedUser.activationExpires, null);
+
+  // 4. Reusing the same token must be rejected.
+  const reused = await post(server, '/api/auth/activate', {
+    token: validToken,
+    password: 'AnotherPassword123',
+    confirmPassword: 'AnotherPassword123',
+  });
+
+  assert.equal(reused.status, 400);
+
+  // 5. An already active account cannot be activated again.
+  const anotherToken = crypto.randomUUID();
+
+  await User.updateOne(
+    { _id: validUser._id },
+    {
+      $set: {
+        activationTokenHash: hashToken(anotherToken),
+        activationExpires: new Date(Date.now() + 60_000),
+      },
+    }
+  );
+
+  const alreadyActive = await post(server, '/api/auth/activate', {
+    token: anotherToken,
+    password: 'AnotherPassword123',
+    confirmPassword: 'AnotherPassword123',
+  });
+
+  assert.equal(alreadyActive.status, 400);
+});
+
+
+
+
+
 
 test('memory rate limiter returns 429 after the window max', async (t) => {
   const { rateLimit } = require('../src/middlewares/rateLimit');

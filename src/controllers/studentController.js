@@ -45,7 +45,7 @@ function cleanRow(row) {
     lastName: text(row.lastName, 'lastName', { max: 60 }),
     department: text(row.department, 'department', { max: 120, optional: true }) || '',
     track: text(row.track, 'track', { max: 120, optional: true }) || '',
-    mobile: text(row.mobile, 'mobile', { max: 20, optional: true }) || '',
+mobile: text(row.mobile, 'mobile', { max: 11 }),
     personalEmail: text(row.personalEmail, 'personalEmail', { max: 254, optional: true }) || '',
   };
 }
@@ -55,8 +55,13 @@ function validateRow(row) {
   try {
     const clean = cleanRow(row);
     if (!EMAIL.test(clean.academicEmail)) errors.push('academicEmail is not a valid email');
-    if (!/^\d{10,20}$/.test(clean.nationalId)) errors.push('nationalId must be 10-20 digits');
-    if (clean.personalEmail && !EMAIL.test(clean.personalEmail)) errors.push('personalEmail is not a valid email');
+if (!/^\d{14}$/.test(clean.nationalId)) {
+  errors.push('National ID must be exactly 14 digits');
+}
+
+if (!/^01\d{9}$/.test(clean.mobile)) {
+  errors.push('Mobile number must be 11 digits and start with 01');
+}    if (clean.personalEmail && !EMAIL.test(clean.personalEmail)) errors.push('personalEmail is not a valid email');
     return { clean, errors };
   } catch (err) {
     return { clean: null, errors: [err.message] };
@@ -197,11 +202,25 @@ const updateStudent = asyncHandler(async (req, res) => {
   const allowed = ['firstName', 'lastName', 'department', 'track', 'mobile', 'personalEmail'];
   const before = {};
   for (const key of allowed) {
-    if (req.body[key] !== undefined) {
-      before[key] = s[key];
+  if (req.body[key] !== undefined) {
+    before[key] = s[key];
+
+    if (key === 'mobile') {
+      const mobile = text(req.body.mobile, 'mobile', { max: 11 });
+
+      if (!/^01\d{9}$/.test(mobile)) {
+        throw badRequest(
+          'Mobile number must be 11 digits and start with 01',
+          'VALIDATION_ERROR'
+        );
+      }
+
+      s.mobile = mobile;
+    } else {
       s[key] = text(req.body[key], key, { max: 254, optional: true }) || '';
     }
   }
+}
   await s.save();
   await audit({ actor: req.actor, action: 'STUDENT_UPDATED', entity: 'Student', entityId: s._id, before, after: req.body });
   res.json(adminView(s));

@@ -16,11 +16,30 @@ const BCRYPT_ROUNDS = 12;
 // Dummy hash so unknown accounts take the same time as real ones (no account enumeration)
 const DUMMY_HASH = bcrypt.hashSync('not-a-real-password', BCRYPT_ROUNDS);
 
+
 function validatePassword(pw, confirm) {
-  if (typeof pw !== 'string' || pw.length < 8) throw badRequest('Password must be at least 8 characters', 'WEAK_PASSWORD');
-  if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) throw badRequest('Password must contain letters and digits', 'WEAK_PASSWORD');
-  if (pw !== confirm) throw badRequest('Password confirmation does not match', 'PASSWORD_MISMATCH');
+  if (typeof pw !== 'string' || pw.length < 8 || pw.length > 50) {
+    throw badRequest(
+      'Password must be between 8 and 50 characters',
+      'WEAK_PASSWORD'
+    );
+  }
+
+  if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) {
+    throw badRequest(
+      'Password must contain letters and digits',
+      'WEAK_PASSWORD'
+    );
+  }
+
+  if (pw !== confirm) {
+    throw badRequest(
+      'Password confirmation does not match',
+      'PASSWORD_MISMATCH'
+    );
+  }
 }
+
 
 function publicUser(user) {
   return { id: String(user._id), name: `${user.firstName} ${user.lastName}`, role: user.role, companyId: user.company_id ? String(user.company_id) : null };
