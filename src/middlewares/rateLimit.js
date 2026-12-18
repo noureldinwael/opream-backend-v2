@@ -55,27 +55,66 @@ function mongoStore(windowMs) {
   };
 }
 
-function rateLimit({ windowMs, max, keyFn, name, key }) {
+
+function rateLimit({
+  windowMs,
+  max,
+  keyFn,
+  name,
+  key,
+  failClosed = false,
+}) {
   const ns = name || key || 'rate_limit';
-  const store = config.rateLimit.store === 'mongo' ? mongoStore(windowMs) : memoryStore(windowMs);
+  const store = config.rateLimit.store === 'mongo'
+    ? mongoStore(windowMs)
+    : memoryStore(windowMs);
 
   return async (req, res, next) => {
     let hit;
+
     try {
       hit = await store.hit(`${ns}:${keyFn ? keyFn(req) : req.ip}`);
     } catch (err) {
-      logger.error('rate_limit_store_error', { store: config.rateLimit.store, message: err.message });
+      logger.error('rate_limit_store_error', {
+        store: config.rateLimit.store,
+        message: err.message,
+      });
+
+      if (failClosed) {
+        return next(
+          new AppError(
+            503,
+            'Authentication temporarily unavailable',
+            'RATE_LIMIT_UNAVAILABLE'
+          )
+        );
+      }
+
       return next();
     }
+
     const now = Date.now();
+
     res.setHeader('RateLimit-Limit', String(max));
-    res.setHeader('RateLimit-Remaining', String(Math.max(0, max - hit.count)));
+    res.setHeader(
+      'RateLimit-Remaining',
+      String(Math.max(0, max - hit.count))
+    );
+
     if (hit.count > max) {
-      res.setHeader('Retry-After', String(Math.max(1, Math.ceil((hit.resetAt - now) / 1000))));
-      return next(new AppError(429, 'Too many requests, slow down', 'RATE_LIMITED'));
+      res.setHeader(
+        'Retry-After',
+        String(Math.max(1, Math.ceil((hit.resetAt - now) / 1000)))
+      );
+
+      return next(
+        new AppError(429, 'Too many requests, slow down', 'RATE_LIMITED')
+      );
     }
+
     return next();
   };
 }
+
 
 module.exports = { rateLimit };

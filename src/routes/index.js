@@ -36,7 +36,12 @@ const STAFF = authorize('admin', 'company_admin', 'mentor');
 const ANY = authorize('admin', 'company_admin', 'mentor', 'student');
 
 // Brute-force protection on credential endpoints (per process; see README for multi-instance deployments)
-const authLimit = rateLimit({ windowMs: 15 * 60_000, max: config.rateLimit.authMax, key: 'auth' });
+const authLimit = rateLimit({
+  windowMs: 15 * 60_000,
+  max: config.rateLimit.authMax,
+  key: 'auth',
+  failClosed: true,
+});
 // Public certificate check: no login, so it gets its own per-IP limit (M19-BR8).
 const verifyLimit = rateLimit({ windowMs: 60_000, max: 30, name: 'verify' });
 

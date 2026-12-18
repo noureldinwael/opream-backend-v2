@@ -118,17 +118,33 @@ const refresh = asyncHandler(async (req, res) => {
 });
 
 // POST /api/auth/logout
+
+// POST /api/auth/logout
 const logout = asyncHandler(async (req, res) => {
   requireFields(req.body, ['refreshToken']);
+
   let claims;
+
   try {
     claims = verifyRefresh(req.body.refreshToken);
   } catch (err) {
-    return res.status(204).end(); // already logged out or expired: nothing to revoke
+    return res.status(204).end();
   }
-  await User.updateOne({ _id: claims.sub }, { $set: { refreshTokenHash: null } });
+
+  // Revoke only if this is the currently stored refresh token
+  await User.updateOne(
+    {
+      _id: claims.sub,
+      refreshTokenHash: sha256(req.body.refreshToken),
+    },
+    {
+      $set: { refreshTokenHash: null },
+    }
+  );
+
   return res.status(204).end();
 });
+
 
 // POST /api/auth/forgot-password  (always 202: never reveals whether the account exists)
 const forgotPassword = asyncHandler(async (req, res) => {

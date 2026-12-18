@@ -16,7 +16,12 @@ const studentSchema = new Schema(
     department: { type: String, default: '' },
     track: { type: String, default: '' },
     // Sensitive contact data: never returned before College approval of a placement (M11-BR3)
-    mobile: { type: String, default: '' },
+    mobile: {
+  type: String,
+  required: true,
+  trim: true,
+  match: /^01\d{9}$/,
+},
     personalEmail: { type: String, default: '' },
 
     isEligible: { type: Boolean, default: true },

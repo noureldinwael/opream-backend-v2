@@ -62,17 +62,31 @@ test('OpenAPI output: path params, auth on protected routes, public auth routes'
   assert.ok(spec.paths['/api/threads/{id}/convert-to-ticket'].post);
 });
 
-test('rate limiter rejects requests after the window quota with 429', () => {
-  const limit = rateLimit({ windowMs: 60_000, max: 2, name: 'test-limit' });
+
+test('rate limiter rejects requests after the window quota with 429', async () => {
+  const limit = rateLimit({
+    windowMs: 60_000,
+    max: 2,
+    name: 'test-limit',
+  });
+
   const req = { ip: '10.0.0.1' };
   const res = { setHeader() {} };
   const calls = [];
-  for (let i = 0; i < 3; i += 1) limit(req, res, (err) => calls.push(err));
+
+  await limit(req, res, (err) => calls.push(err));
+  await limit(req, res, (err) => calls.push(err));
+  await limit(req, res, (err) => calls.push(err));
+
+  assert.equal(calls.length, 3);
+
   assert.equal(calls[0], undefined);
   assert.equal(calls[1], undefined);
+
   assert.ok(calls[2] instanceof AppError);
   assert.equal(calls[2].status, 429);
 });
+
 
 test('push is a no-op when FCM is not configured (no database needed)', async () => {
   delete process.env.FCM_SERVICE_ACCOUNT_JSON_PATH;
